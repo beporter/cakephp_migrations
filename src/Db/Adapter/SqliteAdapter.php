@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Migrations\Db\Adapter;
 
 use BadMethodCallException;
+use Cake\Core\Configure;
 use Cake\Database\Schema\TableSchema;
 use Cake\Database\Schema\TableSchemaInterface;
 use InvalidArgumentException;
@@ -251,10 +252,11 @@ class SqliteAdapter extends AbstractAdapter
         }
 
         if (is_string($options['id'])) {
+            $idType = (string)Configure::read('Migrations.id_default_type', 'integer');
             // Handle id => "field_name" to support AUTO_INCREMENT
             $column = new Column();
             $column->setName($options['id'])
-                   ->setType('integer')
+                   ->setType($idType)
                    ->setOptions(['identity' => true]);
 
             array_unshift($columns, $column);

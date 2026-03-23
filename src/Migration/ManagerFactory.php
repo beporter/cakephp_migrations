@@ -127,6 +127,7 @@ class ManagerFactory
             'feature_flags' => [
                 'unsigned_primary_keys' => Configure::read('Migrations.unsigned_primary_keys'),
                 'column_null_default' => Configure::read('Migrations.column_null_default'),
+                'id_default_type' => Configure::read('Migrations.id_default_type', 'integer'),
             ],
         ];
 

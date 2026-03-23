@@ -276,10 +276,11 @@ class MysqlAdapter extends AbstractAdapter
 
         if (isset($options['id']) && is_string($options['id'])) {
             $useUnsigned = (bool)Configure::read('Migrations.unsigned_primary_keys');
+            $idType = (string)Configure::read('Migrations.id_default_type', 'integer');
             // Handle id => "field_name" to support AUTO_INCREMENT
             $column = new Column();
             $column->setName($options['id'])
-                   ->setType('integer')
+                   ->setType($idType)
                    ->setOptions([
                        'signed' => $options['signed'] ?? !$useUnsigned,
                        'identity' => true,

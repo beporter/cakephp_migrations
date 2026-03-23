@@ -74,6 +74,7 @@ Configure::write('Migrations', [
     'unsigned_primary_keys' => true,
     'column_null_default' => true,
     'legacyTables' => $legacyTables,
+    'id_default_type' => 'integer',
 ]);
 
 Cache::setConfig([
