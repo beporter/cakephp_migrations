@@ -327,6 +327,7 @@ class MigrationHelper extends Helper
                 if (isset($data['unsigned']) && $data['unsigned'] === !$useUnsignedPrimaryKes) {
                     return true;
                 }
+                // TODO: Do we need to consider the new `id_default_type` here? How does a default `uuid` id column type impact this function?
             }
         }
 
