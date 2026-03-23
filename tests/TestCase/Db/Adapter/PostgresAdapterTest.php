@@ -22,6 +22,7 @@ use PDO;
 use PDOException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
@@ -2467,6 +2468,22 @@ class PostgresAdapterTest extends TestCase
         $this->assertStringContainsString('"column2" INT DEFAULT NULL', $actualOutput);
         $this->assertStringContainsString('"column3" VARCHAR NOT NULL DEFAULT \'test\'', $actualOutput);
         $this->assertStringContainsString('CONSTRAINT "table1_pkey" PRIMARY KEY ("id")', $actualOutput);
+    }
+
+    #[RunInSeparateProcess]
+    public function testDumpCreateTableIdDefaultTypeFeatureFlag()
+    {
+        $this->adapter->connect();
+
+        Configure::write('Migrations.id_default_type', 'uuid');
+
+        $table = new Table('table1', [], $this->adapter);
+        $table->create();
+
+        $columns = $this->adapter->getColumns('table1');
+        $this->assertCount(1, $columns);
+        $this->assertSame('id', $columns[0]->getName());
+        $this->assertSame('uuid', $columns[0]->getType());
     }
 
     public function testDumpCreateTableWithSchema()

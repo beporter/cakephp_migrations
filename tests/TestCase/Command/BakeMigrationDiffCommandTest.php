@@ -235,6 +235,7 @@ class BakeMigrationDiffCommandTest extends TestCase
 
         Configure::write('Migrations.unsigned_primary_keys', true);
         Configure::write('Migrations.unsigned_ints', true);
+        Configure::write('Migrations.id_default_type', 'integer');
 
         $this->runDiffBakingTest('Default');
     }

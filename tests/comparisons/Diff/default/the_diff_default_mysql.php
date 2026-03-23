@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+use Cake\Core\Configure;
 use Migrations\BaseMigration;
 
 class TheDiffDefaultMysql extends BaseMigration
@@ -47,7 +48,7 @@ class TheDiffDefaultMysql extends BaseMigration
                 'limit' => 10,
                 'null' => false,
             ])
-            ->changeColumn('user_id', 'integer', [
+            ->changeColumn('user_id', Configure::read('id_default_type'), [
                 'default' => null,
                 'length' => null,
                 'limit' => null,
@@ -78,7 +79,7 @@ class TheDiffDefaultMysql extends BaseMigration
                 'limit' => 255,
                 'null' => false,
             ])
-            ->addColumn('user_id', 'integer', [
+            ->addColumn('user_id', Configure::read('id_default_type'), [
                 'default' => null,
                 'limit' => null,
                 'null' => false,
@@ -106,7 +107,7 @@ class TheDiffDefaultMysql extends BaseMigration
             ->update();
 
         $this->table('articles')
-            ->addColumn('category_id', 'integer', [
+            ->addColumn('category_id', Configure::read('id_default_type'), [
                 'after' => 'user_id',
                 'default' => null,
                 'length' => null,
@@ -210,7 +211,7 @@ class TheDiffDefaultMysql extends BaseMigration
             ->update();
 
         $this->table('tags')
-            ->changeColumn('id', 'integer', [
+            ->changeColumn('id', Configure::read('id_default_type'), [
                 'autoIncrement' => true,
                 'default' => null,
                 'length' => 11,
@@ -219,7 +220,7 @@ class TheDiffDefaultMysql extends BaseMigration
             ->update();
 
         $this->table('users')
-            ->changeColumn('id', 'integer', [
+            ->changeColumn('id', Configure::read('id_default_type'), [
                 'autoIncrement' => true,
                 'default' => null,
                 'length' => 11,

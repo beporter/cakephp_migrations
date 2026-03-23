@@ -1149,6 +1149,7 @@ class MigrationsTest extends TestCase
                 [$path, 'test_snapshot_with_auto_id_compatible_signed_primary_keys', ['unsigned_primary_keys' => false]],
                 [$path, 'test_snapshot_with_auto_id_incompatible_signed_primary_keys'],
                 [$path, 'test_snapshot_with_auto_id_incompatible_unsigned_primary_keys', ['unsigned_primary_keys' => false]],
+                [$path, 'test_snapshot_with_non_integer_default_id_type', ['id_default_type' => 'uuid']],
                 [$path, 'test_snapshot_with_non_default_collation'],
             ];
         }
@@ -1159,6 +1160,7 @@ class MigrationsTest extends TestCase
             return [
                 [$path, 'test_snapshot_not_empty_pgsql'],
                 [$path, 'test_snapshot_auto_id_disabled_pgsql'],
+                [$path, 'test_snapshot_uuid_primary_key_pgsql', ['id_default_type' => 'uuid']],
                 [$path, 'test_snapshot_plugin_blog_pgsql'],
             ];
         }
@@ -1169,6 +1171,7 @@ class MigrationsTest extends TestCase
             return [
                 [$path, 'test_snapshot_not_empty_sqlserver'],
                 [$path, 'test_snapshot_auto_id_disabled_sqlserver'],
+                [$path, 'test_snapshot_uuid_primary_key_sqlserver', ['id_default_type' => 'uuid']],
                 [$path, 'test_snapshot_plugin_blog_sqlserver'],
             ];
         }

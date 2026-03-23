@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+use Cake\Core\Configure;
 use Migrations\BaseMigration;
 
 class TheDiffDefaultPgsql extends BaseMigration
@@ -42,7 +43,7 @@ class TheDiffDefaultPgsql extends BaseMigration
                 'limit' => 255,
                 'null' => false,
             ])
-            ->addColumn('user_id', 'integer', [
+            ->addColumn('user_id', Configure::read('id_default_type'), [
                 'default' => null,
                 'limit' => 10,
                 'null' => false,
@@ -70,7 +71,7 @@ class TheDiffDefaultPgsql extends BaseMigration
             ->update();
 
         $this->table('articles')
-            ->addColumn('category_id', 'integer', [
+            ->addColumn('category_id', Configure::read('id_default_type'), [
                 'after' => 'user_id',
                 'default' => null,
                 'length' => 10,
