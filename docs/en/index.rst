@@ -868,6 +868,7 @@ Migrations offers a few feature flags for compatibility. These features are disa
 * ``column_null_default``: Should Migrations create columns as null by default? (default: ``false``)
 * ``add_timestamps_use_datetime``: Should Migrations use ``DATETIME`` type
   columns for the columns added by ``addTimestamps()``.
+* ``id_default_type``: When not specified in a migration, new tables will automatically get an auto-incrementing integer `id` field added. When this feature flag is set, the type of that id field will be set to this config value. Must be one of Cake's recognized types. (default: ``integer``)
 
 Set them via Configure to enable (e.g. in ``config/app.php``)::
 
@@ -875,6 +876,7 @@ Set them via Configure to enable (e.g. in ``config/app.php``)::
         'unsigned_primary_keys' => true,
         'unsigned_ints' => true,
         'column_null_default' => true,
+        'id_default_type' => 'nativeuuid', // Postgres 18+ supports chronologically sequential native UUIDs.
     ],
 
 .. note::
@@ -884,6 +886,10 @@ Set them via Configure to enable (e.g. in ``config/app.php``)::
     the ``signed`` attribute will only be included in the output for unsigned columns
     (as ``'signed' => false``). Signed is the default for integer columns in MySQL, so
     ``'signed' => true`` is never output.
+
+.. note::
+
+    The ``id_default_type`` option affects MySQL, Postgres, and SQL Server. Not every column type supported by CakePHP or the database server is safe to use as a table's primary key. Override the default ``integer`` at your own risk.
 
 Skipping the ``schema.lock`` file generation
 ============================================

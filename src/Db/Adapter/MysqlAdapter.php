@@ -285,6 +285,11 @@ class MysqlAdapter extends AbstractAdapter
                        'signed' => $options['signed'] ?? !$useUnsigned,
                        'identity' => true,
                    ]);
+            if ($idType == self::TYPE_INTEGER) {
+                $column->setOptions([
+                    'signed' => $options['signed'] ?? !$useUnsigned,
+                ]);
+            }
 
             if (isset($options['limit'])) {
                 $column->setLimit($options['limit']);

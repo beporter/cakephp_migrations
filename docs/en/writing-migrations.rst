@@ -575,6 +575,15 @@ the primary keys they reference::
         }
     }
 
+To utilize a column type other than ``integer`` for automatically generated
+`id` columns, set the ``Migrations.id_default_type`` feature flag to the
+desired type (see :ref:`feature-flags`). Posgres 18+ for example can make
+use of chronologically sequential `native UUIDv7 IDs`_. Only types
+supported by the database server can be specified, but not all types are
+safe to use as a table's primary key (see :ref:`valid-column-types`).
+
+.. _native UUIDv7 IDs: https://www.postgresql.org/docs/18/datatype-uuid.html
+
 If you need to create a table with a different collation than the database,
 use::
 

@@ -48,6 +48,20 @@ use RuntimeException;
  * data with row operations.
  *
  * This object is based loosely on: https://api.rubyonrails.org/classes/ActiveRecord/ConnectionAdapters/Table.html.
+ *
+ * ## Configuration
+ *
+ * The following configuration options can be set in your application's config:
+ *
+ * - `Migrations.id_default_type` (string): When set, identity columns use the defined column type.
+ *   Default: integer
+ *
+ * Example configuration in config/app.php:
+ * ```php
+ * 'Migrations' => [
+ *     'id_default_type' => 'uuid',
+ * ]
+ * ```
  */
 class Table
 {

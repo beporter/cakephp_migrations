@@ -36,3 +36,73 @@ bin/cake plugin load Migrations
 ## Documentation
 
 Full documentation of the plugin can be found on the [CakePHP Cookbook](https://book.cakephp.org/migrations/5/).
+
+## Plugin Development
+
+:warning: This section is a work in progress.
+
+Review [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+
+First time setup:
+
+```shell
+# Install system level dependencies. (This example uses Homebrew.)
+% brew install php composer mysql postgresql sqlite phive
+
+# (Remember to secure and start the services after installation:)
+% brew services start mysql
+% mysql_secure_installation
+% mysql -u root -p
+mysql> CREATE DATABASE cake_test; CREATE DATABASE cake_comparison; CREATE DATABASE cake_snapshot;
+mysql> CREATE USER IF NOT EXISTS 'root'@'localhost';
+mysql> GRANT ALL ON `cake_%`.* TO 'root'@'localhost';
+mysql> SET PASSWORD FOR root@localhost='';
+mysql> FLUSH PRIVILEGES;
+mysql> exit
+
+% brew services start postgresql
+% psql postgres
+postgres=# CREATE DATABASE cake_test; CREATE DATABASE cake_snapshot_test;
+postgres=# \q
+
+% php --version
+% composer --version
+
+# (Fork this GitHub repo: https://github.com/cakephp/migrations/fork )
+
+% git clone git@github.com:YOUR_USERNAME/migrations.git
+
+% cd migrations
+
+% git remote add upstream https://github.com/cakephp/migrations.git
+```
+
+Development workflow:
+
+```shell
+% git checkout -b your-feature-or-fix-branch-name
+
+% composer install
+
+% composer run stan-setup
+
+# (Make your edits.)
+
+# (Make sure you update the documentation as well!)
+
+# (Refer to phpunit.xml.dish for example MySQL, Sqlite and Postgres connections strings.)
+% composer run check # (Sqlite: Everything should be green.)
+
+% DB_URL='mysql://localhost/cake_test?timezone=UTC' \
+  DB_URL_COMPARE='mysql://localhost/cake_comparison' \
+  DB_URL_SNAPSHOT='mysql://localhost/cake_snapshot' \
+  composer run check # (MySQL: Everything should be green.)
+
+% DB_URL='postgres://localhost/cake_test?timezone=UTC' \
+  DB_URL_SNAPSHOT='postgres://localhost/cake_snapshot_test?timezone=UTC' \
+  composer run check # (Posgresql: Everything should be green.)
+
+% git add|commit|push [...]
+
+# (Create a new pull request from your fork's branch.)
+```
